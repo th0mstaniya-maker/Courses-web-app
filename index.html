@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Online Courses Catalog</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Online Courses Catalog</h1>
+    <p class="subtitle">Browse, filter, sort, and sign up for courses</p>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <div class="left-controls">
+        <input id="search" placeholder="Search by title or instructor" />
+        <select id="categoryFilter">
+          <option value="all">All categories</option>
+        </select>
+        <select id="sortSelect">
+          <option value="default">Sort: Default</option>
+          <option value="rating-desc">Rating: High → Low</option>
+          <option value="rating-asc">Rating: Low → High</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="enrolled-desc">Enrolled: High → Low</option>
+        </select>
+      </div>
+
+      <div class="right-controls">
+        <label for="perPage">Per page</label>
+        <select id="perPage">
+          <option>4</option>
+          <option>6</option>
+          <option>8</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="coursesList" class="courses-grid" aria-live="polite"></section>
+
+    <nav class="pagination" id="pagination"></nav>
+
+    <hr />
+
+    <section class="signup">
+      <h2>Sign up for a course</h2>
+      <form id="signupForm" novalidate>
+        <div class="form-row">
+          <label for="name">Full name</label>
+          <input id="name" name="name" required minlength="3" />
+          <small class="error" data-for="name"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required />
+          <small class="error" data-for="email"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required minlength="6" />
+          <small class="error" data-for="password"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="confirm">Confirm Password</label>
+          <input id="confirm" name="confirm" type="password" required />
+          <small class="error" data-for="confirm"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="courseSelect">Select course</label>
+          <select id="courseSelect" required>
+            <option value="">Pick a course</option>
+          </select>
+          <small class="error" data-for="courseSelect"></small>
+        </div>
+
+        <div class="form-row actions">
+          <button type="submit">Sign up</button>
+          <button type="reset" class="secondary">Reset</button>
+        </div>
+
+        <p id="signupMessage" class="message"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Courses Catalog</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
